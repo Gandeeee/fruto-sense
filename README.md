@@ -1,9 +1,6 @@
 <p align="center">
   <img src="logo.png" alt="Fruto-Sense Logo" width="200"/>
 </p>
-
-<h1 align="center">🍏 Fruto-Sense</h1>
-
 <p align="center">
   <em>Aplikasi pemindaian buah cerdas — deteksi jenis, kematangan, dan kesegaran buah secara real-time berbasis AI.</em>
   <br>

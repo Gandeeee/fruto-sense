@@ -1,58 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="../logo.png" alt="Fruto-Sense Logo" width="120"/>
 </p>
 
-## About Laravel
+<h1 align="center">Fruto-Sense — Backend API</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  REST API untuk Fruto-Sense — autentikasi, manajemen scan, dan penyimpanan data.
+  <br>
+  <a href="https://github.com/Gandeeee/fruto-sense"><strong>github.com/Gandeeee/fruto-sense »</strong></a>
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+| Teknologi | Versi |
+|-----------|-------|
+| Laravel | 11 |
+| PHP | 8.2+ |
+| Database | SQLite |
+| Auth | Sanctum (token-based) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Struktur
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+backend/
+├── app/
+│   ├── Http/Controllers/     # Controller
+│   ├── Models/               # Eloquent model
+│   └── Services/             # Business logic
+├── config/                   # Konfigurasi (CORS, app, dll)
+├── database/
+│   └── migrations/           # Skema tabel
+├── routes/
+│   └── api.php               # Endpoint API
+├── storage/                  # File upload (foto)
+└── .env.example              # Contoh konfigurasi
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Setup
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cd backend
 
-## Code of Conduct
+# 1. Salin konfigurasi
+cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 2. Generate app key
+php artisan key:generate
 
-## Security Vulnerabilities
+# 3. Migrasi database
+php artisan migrate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 4. Symlink storage
+php artisan storage:link
 
-## License
+# 5. (Opsional) Seed data
+php artisan db:seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> **Catatan:** Folder `vendor/` sudah termasuk di repo. Jika tidak ada, jalankan `composer install`.
+
+---
+
+## Menjalankan Server
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8001
+```
+
+Server berjalan di `http://IP_KOMPUTER:8001`.
+
+---
+
+## API Endpoints
+
+Semua endpoint menggunakan prefix `/api`.
+
+### Auth
+| Method | Endpoint | Auth | Deskripsi |
+|--------|----------|------|-----------|
+| POST | `/api/register` | - | Daftar akun baru |
+| POST | `/api/login` | - | Login |
+| POST | `/api/logout` | Token | Logout |
+
+### Scan
+| Method | Endpoint | Auth | Deskripsi |
+|--------|----------|------|-----------|
+| POST | `/api/scan` | Token | Kirim gambar untuk prediksi |
+| GET | `/api/scan/history` | Token | Riwayat scan pengguna |
+
+### User
+| Method | Endpoint | Auth | Deskripsi |
+|--------|----------|------|-----------|
+| GET | `/api/user` | Token | Data profil |
+| PUT | `/api/user` | Token | Update profil |
+| POST | `/api/user/photo` | Token | Upload foto profil |
+
+### Articles
+| Method | Endpoint | Auth | Deskripsi |
+|--------|----------|------|-----------|
+| GET | `/api/articles` | - | Daftar artikel edukasi |
+
+---
+
+## Environment Variables
+
+| Variable | Default | Deskripsi |
+|----------|---------|-----------|
+| `DB_CONNECTION` | sqlite | Database driver |
+| `FASTAPI_URL` | http://localhost:8000 | URL AI Engine |
+| `SESSION_DRIVER` | database | Session storage |
+| `CACHE_STORE` | database | Cache storage |
+| `QUEUE_CONNECTION` | database | Queue driver |
+
+> Pastikan `FASTAPI_URL` sesuai dengan alamat AI Engine (FastAPI) yang berjalan di port **8000**.

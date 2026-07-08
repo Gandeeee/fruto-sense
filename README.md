@@ -7,7 +7,7 @@
 <p align="center">
   <em>Aplikasi pemindaian buah cerdas — deteksi jenis, kematangan, dan kesegaran buah secara real-time berbasis AI.</em>
   <br>
-  Dibangun dengan Flutter + Laravel + FastAPI + TensorFlow/KNN
+  Dibangun dengan Flutter + Laravel + FastAPI + TensorFlow
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@
 
 ## 🧠 Tentang
 
-**Fruto-Sense** adalah aplikasi mobile cerdas yang mampu mengidentifikasi buah hanya melalui kamera ponsel. Dengan memanfaatkan model deep learning (TensorFlow) dan machine learning (KNN), aplikasi ini dapat menentukan:
+**Fruto-Sense** adalah aplikasi mobile cerdas yang mampu mengidentifikasi buah hanya melalui kamera ponsel. Dengan memanfaatkan model deep learning (TensorFlow), aplikasi ini dapat menentukan:
 
 1. **Jenis buah** — apel, pisang, jeruk, dan lainnya
 2. **Tingkat kematangan** — mentah, matang, atau terlalu matang
@@ -69,7 +69,7 @@ Cocok digunakan untuk edukasi, industri ritel buah, atau kebutuhan pribadi sehar
 📱 Mobile App     → Flutter (Dart)
 ⚙️ Backend API    → Laravel 11 (PHP)
 🧠 AI Engine      → FastAPI (Python)
-🔬 Model AI       → TensorFlow & Scikit-Learn (KNN)
+🔬 Model AI       → TensorFlow (MobileNetV2)
 💾 Database       → SQLite
 🔐 Autentikasi    → Laravel Sanctum
 ```
@@ -102,17 +102,13 @@ fruto-sense/
 │
 ├── ai-engine/                # FastAPI AI Service
 │   ├── app/                  #   Service dan utility
+│   ├── models/               #   Model terlatih (.h5 + class_indices)
 │   ├── main.py               #   Entry point server
 │   ├── requirements.txt      #   Dependensi Python
 │   └── .env.example          #   Contoh konfigurasi model
 │
-├── ai-training/              # Model AI & Notebooks
-│   ├── models/               #   Model terlatih (.h5, .pkl)
-│   ├── notebooks/            #   Jupyter Notebook untuk training
-│   ├── test_real_world/      #   Gambar uji coba
-│   └── requirements.txt      #   Dependensi Python untuk training
-│
 ├── scripts/                  # Utilitas
+│   ├── README.md             #   Dokumentasi script
 │   └── start_servers.sh      #   Script menjalankan semua server
 │
 └── if-error/                 # Panduan troubleshooting
@@ -267,9 +263,9 @@ Proyek ini dikembangkan oleh Kelompok 1 — Tugas Besar Mata Kuliah PCD, APB, da
 
 | Nama | Peran |
 |------|-------|
-| Muhammad Gandis Suastika | Mobile Developer (Flutter) |
-| ... | ... |
-| ... | ... |
+| Gandhi Suastika | Mobile Developer (Flutter) |
+| Celia Jovita Carmel | UI/UX & Backend Developer |
+| Aura Salsabilla Hestyastuti | AI & Backend Developer |
 
 ---
 

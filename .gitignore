@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Flutter
+frontend/build/
+frontend/.dart_tool/
+frontend/*.iml
+
+# Laravel
+backend/.env
+backend/database/*.sqlite
+backend/storage/framework/cache/data/*
+backend/storage/framework/views/*.php
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
